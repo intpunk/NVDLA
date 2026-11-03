@@ -11,12 +11,16 @@
 #   make gls        SDF-annotated simulation of the routed netlist (Xcelium)
 #   make gls_power  ... of the power workload    -> out/cmac_gls.vcd
 #   make power      Innovus vector-based power of the routed design
+#   make drc        Pegasus sign-off DRC of out/cmac_top.gds -> out/reports/drc.sum
+#   make lvs        Pegasus LVS, GDS vs. routed netlist     -> out/reports/lvs.rpt
 #   make fom AREA=<um2> POWER=<mW>   figure of merit (see the handout)
 #   make submit TEAM=<team> AREA=<um2> POWER=<mW>
 #                   leaderboard submission tarball (after make pnr, make sta)
 #
-# CELL_VERILOG must match scripts/setup.tcl.
+# CELL_VERILOG must match scripts/setup.tcl; CELL_CDL is the same library for LVS.
 CELL_VERILOG ?= /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v
+CELL_CDL     ?= /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/cdl/gsclib045.cdl
+PV_RULES     ?= /vast/projects/radway/cad-tools/pdks/gpdk045_v_6_0/pvs
 SIM          ?= iverilog
 SEED         ?= 1
 STRIPES      ?= 400
@@ -27,7 +31,7 @@ OUT          := out
 RTL          := $(shell grep -v '^//' rtl/filelist.f)
 TCLK         := $(shell awk '/^set CLK_PERIOD/ {print $$3}' constraints/cmac_top.sdc)
 
-.PHONY: sim vcd syn lec gls0 pnr sta gls gls_power power fom submit clean
+.PHONY: sim vcd syn lec gls0 pnr sta gls gls_power power drc lvs fom submit clean
 
 $(OUT):
 	mkdir -p $(OUT)
@@ -72,6 +76,23 @@ gls_power: | $(OUT)
 
 power: | $(OUT)
 	innovus -no_gui -batch -files $(SCRIPTS)/power.tcl -log $(OUT)/power
+
+drc: | $(OUT)
+	mkdir -p $(OUT)/drc $(OUT)/reports
+	cd $(OUT)/drc && pegasus -drc -dp 8 -gds ../cmac_top.gds -top_cell cmac_top \
+	    -ascrdb cmac_top.drc.db -log drc.log $(PV_RULES)/pvlDRC.rul
+	cp $(OUT)/drc/result.sum $(OUT)/reports/drc.sum
+	@grep 'Total DRC Results' $(OUT)/drc/drc.log
+
+# the LVS rules include ./pvs_control_file
+lvs: | $(OUT)
+	mkdir -p $(OUT)/lvs $(OUT)/reports
+	cp $(PV_RULES)/pvs_control_file $(OUT)/lvs/
+	cd $(OUT)/lvs && pegasus -lvs -dp 8 -gds ../cmac_top.gds -layout_top_cell cmac_top \
+	    -source_verilog ../cmac_top.pnr.lvs.v -source_cdl $(CELL_CDL) -source_top_cell cmac_top \
+	    -spice cmac_top.lvs.sp -log lvs.log $(PV_RULES)/pvlLVS.rul
+	cp $(OUT)/lvs/cmac_top.lvsrpt.cls $(OUT)/reports/lvs.rpt
+	@grep -m1 'Run Result' $(OUT)/reports/lvs.rpt
 
 fom:
 	python3 tools/fom.py --tclk $(TCLK) --area $(AREA) --power $(POWER)

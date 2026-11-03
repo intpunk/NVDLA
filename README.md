@@ -38,6 +38,7 @@ make pnr                 # Innovus (STAGES="floorplan place" to run a subset)
 make sta                 # Tempus, one corner for setup and hold
 make gls                 # SDF gate-level simulation of the routed netlist
 make gls_power power     # sign-off power from the routed netlist's activity
+make drc lvs             # Pegasus sign-off DRC and LVS of the routed GDS
 make fom AREA=... POWER=...
 make submit TEAM=... AREA=... POWER=...   # leaderboard tarball for Canvas
 ```
@@ -55,7 +56,7 @@ in the container; load the tools once per terminal, then run `make` as usual:
 
 ```sh
 source /vast/projects/radway/cad-tools/etc/cad-container-shell-init.sh
-module load xcelium conformal tempus genus innovus quantus
+module load xcelium conformal tempus genus innovus quantus pegasus
 ```
 
 **One job per command, from a login node.** Each `srun` runs one `make`
@@ -68,7 +69,7 @@ cad() {
     --container-image=/vast/projects/radway/cad-tools/cad-container-image-slurm-latest.sqsh \
     --container-mounts=/vast/projects/radway:/vast/projects/radway --container-workdir="$PWD" \
     bash -c 'source /vast/projects/radway/cad-tools/etc/cad-container-shell-init.sh
-             module load xcelium conformal tempus genus innovus quantus
+             module load xcelium conformal tempus genus innovus quantus pegasus
              '"$*"
 }
 cad make syn

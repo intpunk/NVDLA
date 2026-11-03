@@ -10,6 +10,7 @@ the routed design so the course staff can run the official sign-off on it:
     rtl/ scripts/ constraints/          your sources and flow
     out/cmac_top.{pnr.v,def,spef}      the routed netlist, layout and your SPEF
     out/reports/sta_*                   your Tempus reports
+    out/reports/{drc.sum,lvs.rpt}       your DRC and LVS summaries (make drc, make lvs)
     claims.json                         your numbers
 
 Upload the resulting submit-<team>-<time>.tar.gz to Canvas.
@@ -85,6 +86,9 @@ def main():
             tar.add(p)
         for p in sorted((OUT / "reports").glob("sta_*")):
             tar.add(p)
+        for p in [OUT / "reports" / "drc.sum", OUT / "reports" / "lvs.rpt"]:
+            if p.exists():
+                tar.add(p)
         tar.add(OUT / "claims.json", arcname="claims.json")
 
     w, h = metrics["setup_wns"], metrics["hold_wns"]
