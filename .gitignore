@@ -1,0 +1,21 @@
+# tool outputs and scratch files (make clean removes the first group)
+out/
+xcelium.d/
+xrun.*
+*.log
+*.vcd
+INCA_libs/
+# Genus and Conformal write these in the working directory
+fv/
+rtl_fv_map_db/
+fv_map_*
+hier_tmp*.lec.do
+noneq.*
+# Innovus
+*.cmd
+*.cmd1
+*.log[0-9]*
+.cadence/
+timingReports/
+# submission tarballs
+submit-*.tar.gz
