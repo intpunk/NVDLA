@@ -83,7 +83,7 @@ if {[lsearch $STAGES finish] >= 0} {
   saveNetlist $OUT/$DESIGN.pnr.v
   saveNetlist $OUT/$DESIGN.pnr.lvs.v -includePowerGround -excludeLeafCell
   defOut -floorplan -netlist -routing $OUT/$DESIGN.def
-  streamOut $OUT/$DESIGN.gds -mapFile $GDS_MAP -merge $CELL_GDS -units 1000 -mode ALL
+  streamOut $OUT/$DESIGN.gds -mapFile $GDS_MAP -merge $CELL_GDS -units 2000 -mode ALL
   save_db final
 }
 exit
