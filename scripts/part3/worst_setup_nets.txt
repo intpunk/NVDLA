@@ -1,0 +1,10 @@
+# nets of the worst setup path (driver -> load order); source: out/reports/sta_setup_worst.rpt
+u_core/dat_actv_data[18]
+u_core/FE_OFN230_dat_actv_data_18
+u_core/u_mac_0/u_dot/FE_OFN233_dat_actv_data_18
+u_core/u_mac_0/u_dot/n_153
+u_core/u_mac_0/u_dot/n_230
+u_core/u_mac_0/u_dot/n_581
+u_core/u_mac_0/u_dot/n_915
+u_core/u_mac_0/u_dot/n_1028
+u_core/u_mac_0/u_dot/n_1107
