@@ -1,0 +1,45 @@
+timestamp	label	command	rc	seconds
+2026-12-06T01:24:14-05:00	probe	innovus -no_gui -batch -files part3/probe.tcl -log out/probe 	127	3
+2026-12-06T01:25:32-05:00	probe	innovus -no_gui -batch -files part3/probe.tcl -log out/probe 	0	75
+2026-12-06T01:26:53-05:00	probe	innovus -no_gui -batch -files part3/probe.tcl -log out/probe 	0	62
+2026-12-06T01:29:17-05:00	export	make pnr STAGES=export 	0	115
+2026-12-06T01:30:33-05:00	sta1	make sta 	0	42
+2026-12-06T01:31:37-05:00	probe_tempus	tempus -no_gui -batch -files part3/probe_tempus.tcl -log out/probe_tempus 	0	58
+2026-12-06T01:32:40-05:00	sta1	make sta 	0	56
+2026-12-06T01:34:00-05:00	sta1	make sta 	0	67
+2026-12-06T01:34:59-05:00	probe_tempus	tempus -no_gui -batch -files part3/probe_tempus.tcl -log out/probe_tempus 	0	53
+2026-12-06T01:36:12-05:00	sta1	make sta 	0	66
+2026-12-06T01:38:39-05:00	tdiag	env DIAG_VARIANTS=si\ latency DIAG_LATENCY_FILE=out/db/final.enc.dat/mmmc/views/view_tt/latency.sdc tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_tempus 	0	51
+2026-12-06T01:39:36-05:00	tdiag2	env DIAG_VARIANTS=latency\ noocv DIAG_LATENCY_FILE=out/db/final.enc.dat/mmmc/views/view_tt/latency.sdc tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_tempus2 	0	45
+2026-12-06T01:39:44-05:00	gls_seed1	make gls SEED=1 	0	47
+2026-12-06T01:40:44-05:00	gls_seed2	part3/gls_sweep.sh 2 2.20 	0	41
+2026-12-06T01:41:40-05:00	gls_sweep1	part3/gls_sweep.sh 1 2.15 2.10 2.05 2.00 1.90 1.80 1.70 1.60 1.50 1.40 1.20 1.00 	0	53
+2026-12-06T01:42:19-05:00	gls_sweep2	part3/gls_sweep.sh 1 2.19 2.18 2.17 2.16 	0	35
+2026-12-06T01:44:07-05:00	tdiag3	env DIAG_VARIANTS=endpoint\ noocv DIAG_LATENCY_FILE=none tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_tempus3 	0	46
+2026-12-06T01:45:48-05:00	gls_power	make gls_power 	0	47
+2026-12-06T01:47:25-05:00	probe_power	innovus -no_gui -batch -files part3/probe_power.tcl -log out/probe_power 	0	79
+2026-12-06T01:49:02-05:00	power	make power 	0	79
+2026-12-06T01:51:02-05:00	power	make power 	0	94
+2026-12-06T01:52:28-05:00	power_ctrl	innovus -no_gui -batch -files part3/power_vectorless_control.tcl -log out/power_control 	0	86
+2026-12-06T01:54:10-05:00	tfast	tempus -no_gui -batch -files part3/tempus_fast_diag.tcl -log out/diag_fast_tempus 	0	54
+2026-12-06T01:55:07-05:00	tdiag4	env DIAG_VARIANTS=holdlist DIAG_LATENCY_FILE=none tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_tempus4 	0	42
+2026-12-06T01:55:41-05:00	sta_official	make sta 	0	65
+2026-12-06T01:57:40-05:00	probe_tempus2	tempus -no_gui -batch -files part3/probe_tempus.tcl -log out/probe_tempus2 	0	71
+2026-12-06T01:59:09-05:00	tdiag5	env DIAG_VARIANTS=pathnets DIAG_LATENCY_FILE=none tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_tempus5 	0	71
+2026-12-06T02:00:18-05:00	tnospef	tempus -no_gui -batch -files part3/tempus_nospef.tcl -log out/diag_nospef 	0	69
+2026-12-06T02:02:58-05:00	sta_official_final	make sta 	0	43
+2026-12-06T02:03:44-05:00	gls_sweep3	part3/gls_sweep.sh 1 2.20 2.199 2.197 2.195 2.192 	0	30
+2026-12-06T02:04:06-05:00	gls_seed3	part3/gls_sweep.sh 3 2.20 2.19 	0	22
+2026-12-06T02:05:32-05:00	probe_gls	part3/probe_gls.sh 2.19 	0	22
+2026-12-06T02:07:42-05:00	design_info	innovus -no_gui -batch -files part3/design_info.tcl -log out/design_info 	0	74
+2026-12-06T02:10:01-05:00	tdiag6	env DIAG_VARIANTS=hold_ep DIAG_EP_FILE=part3/hold_endpoints_fast_top20.txt DIAG_LATENCY_FILE=none tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_tempus6 	0	45
+2026-12-06T02:12:46-05:00	cand_u70:sta	make sta 	0	51
+2026-12-06T02:13:29-05:00	cand_u70:diag_latency	env DIAG_VARIANTS=latency DIAG_LATENCY_FILE=out/db/final.enc.dat/mmmc/views/view_tt/latency.sdc tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_latency 	0	43
+2026-12-06T02:14:13-05:00	cand_u70:diag_si	env DIAG_VARIANTS=si DIAG_LATENCY_FILE=out/db/final.enc.dat/mmmc/views/view_tt/latency.sdc tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_si 	0	44
+2026-12-06T02:15:02-05:00	cand_u70:diag_noocv	env DIAG_VARIANTS=noocv DIAG_LATENCY_FILE=out/db/final.enc.dat/mmmc/views/view_tt/latency.sdc tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_noocv 	0	49
+2026-12-06T02:15:44-05:00	cand_u70:diag_fast	tempus -no_gui -batch -files part3/tempus_fast_diag.tcl -log out/diag_fast_tempus 	0	42
+2026-12-06T02:16:24-05:00	cand_u70:diag_free	env DIAG_VARIANTS=pathnets\ endpoint\ holdlist\ hold_ep DIAG_LATENCY_FILE=none DIAG_PAIRS_FILE=part3/path_pairs.txt DIAG_ENDPOINT=u_core/u_mac_0/u_dot/st3_2277_reg/D\ rise DIAG_EP_FILE=part3/ep_top20.txt tempus -no_gui -batch -files part3/tempus_diag.tcl -log out/diag_free 	0	40
+2026-12-06T02:17:06-05:00	cand_u70:diag_nospef	env DIAG_ENDPOINT=u_core/u_mac_0/u_dot/st3_2277_reg/D\ rise tempus -no_gui -batch -files part3/tempus_nospef.tcl -log out/diag_nospef 	0	42
+2026-12-06T02:17:43-05:00	cand_u70:gls_power	part3/run_stage.sh gls_power.log make gls_power 	0	23
+2026-12-06T02:19:05-05:00	cand_u70:power	make power 	0	82
+2026-12-06T02:20:13-05:00	cand_u70:power_ctrl	innovus -no_gui -batch -files part3/power_vectorless_control.tcl -log out/power_control 	0	68
